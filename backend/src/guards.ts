@@ -30,3 +30,19 @@ export function parseChanges(body: unknown): TodoChanges | null {
 
   return Object.keys(changes).length === 0 ? null : changes;
 }
+
+
+const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+export function parseSignup(body: unknown): { email: string; password: string } | null {
+  if (typeof body !== "object" || body === null) return null;
+  const { email, password } = body as Record<string, unknown>;
+
+  if (typeof email !== "string" || typeof password !== "string") return null;
+
+  const cleanEmail = email.trim().toLowerCase();
+  if (cleanEmail.length > 254 || !EMAIL_RE.test(cleanEmail)) return null;
+  if (password.length < 8 || password.length > 128) return null;
+
+  return { email: cleanEmail, password };
+}

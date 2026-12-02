@@ -69,3 +69,26 @@ export const deleteAll = async (): Promise<Todo[]> => {
   await pool.query("DELETE FROM todos WHERE deleted = true");
   return getTodos();
 };
+
+
+
+export const createUser = async (
+  email: string,
+  passwordHash: string,
+): Promise<{ id: number; email: string } | null> => {
+  try {
+    const result = await pool.query<{ id: number; email: string }>(
+      "INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email",
+      [email, passwordHash],
+    );
+    const row = result.rows[0];
+    if (!row) throw new Error("INSERT returned no row");
+    return row;
+  } catch (error) {
+    // 23505 = unique violation: this email already exists
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "23505") {
+      return null;
+    }
+    throw error;
+  }
+};

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { getTodos, createTodo, updateTodo, clearCompleted, recoverAll, deleteAll, deleteTodoPermanently } from "./store.js";
-import { isPriority, parseChanges } from "./guards.js";
+import { getTodos, createTodo, updateTodo, clearCompleted, recoverAll, deleteAll, deleteTodoPermanently } from "../store.js";
+import { isPriority, parseChanges } from "../guards.js";
 
 const router = Router();
 
